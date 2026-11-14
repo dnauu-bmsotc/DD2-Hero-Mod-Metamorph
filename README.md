@@ -35,6 +35,7 @@
 - [Shrine of Reflection](#shrine-of-reflection)
 - [Run goals](#run-goals)
 - [Kingdoms](#kingdoms)
+- [Palettes](#palettes)
 - [Weapon Kits and Origin Skin](#weapon-kits-and-origin-skin)
 - [A summoning skill](#a-summoning-skill)
 - [CSV data III](#csv-data-iii)
@@ -57,7 +58,7 @@ This isn't exactly a guide, rather a document about everything I experienced whi
 
 What I couldn't achieve:
 - While I was able to transfer 3D models and animations from Blender to Darkside, this process produced a lot of issues. If any other guide on this topic is available, it would probably be better than what is offered here.
-- I couldn't make palettes work on custom heroes.
+- I couldn't make palettes work on modded heroes.
 
 Other guides about modding Darkest Dungeon 2:
 - [Darkside guide](https://docs.google.com/document/d/1ga3FNrL3eGDRMFekLx9-RKhTDLMxPO603XzXcZa8O78/edit?usp=drive_link)
@@ -179,6 +180,8 @@ Blender's materials are only needed for Blender, the game uses its own materials
 *The game's material applies additional effects. For example it adds shadows to the model's lower part*
 
 The same is applicable for weapon textures.
+
+One hero palette uses one col texture and it does not affect ink textures.
 
 ## Installing the Mod Kit
 
@@ -1090,7 +1093,7 @@ To convert an inn item into a signature item, its CSV data needs to be edited.
 
 I will edit CSV files without the Excel tool. It is easier to do so with an app that allows to search words in all text files in a folder. One of them is Visual Studio Code.
 
-Actually I even created my own [VS Code extension](https://marketplace.visualstudio.com/items?itemName=dnauu.DD2CSVMMD) to make editing CSV data easier. It can catch some errors but not all of them. It is better suited for exploring DD2 CSV files rather than for validation.
+I created a new [VS Code extension](https://marketplace.visualstudio.com/items?itemName=dnauu.DD2CSVMMD) to make editing CSV data easier. It can catch some errors but not all of them. It is better suited for exploring DD2 CSV files rather than for validation. Sometimes it glitches and needs a restart, but I still find it useful.
 
 ![Image: my extension](images/extension_1.png)\
 *My extension*
@@ -2440,9 +2443,9 @@ item_translation_id=Item's name on screen
 
 Localization can be randomized by using the same localization ID:
 ```
-random_localization=Option A
-random_localization=Option B
-random_localization=Option C
+random_localization=Text A
+random_localization=Text B
+random_localization=Text C
 ```
 
 Localization files allow comments:
@@ -2549,7 +2552,7 @@ These only cover some of the overrides. There are more overrides, for example:
 
 | Purpose | Syntax |
 | --- | --- |
-| Buff description | <span style="white-space: nowrap;">buff_tooltip_[BUFF ID]_override=TEXT</span> |
+| Buff tooltip | <span style="white-space: nowrap;">buff_tooltip_[BUFF ID]_override=TEXT</span> |
 | Skill tag | <span style="white-space: nowrap;">skill_tag_\[TAG\]=TEXT</span> |
 
 I don't have the full list of overrides.
@@ -2866,7 +2869,7 @@ After that translated text should appear in the game.
 
 If translations are not specified in a PO file, text will still be blue.
 
-To create PO files for other languages but with the same English text (I think it's better than blue text), use [this page](https://dnauu-bmsotc.github.io/DD2-Hero-Mod-Metamorph/Source%20files/scripts/localization_placeholders.html). Select the `iron_crown.pot` file, and it will generate and download an archive with placeholder files.
+To create PO files for other languages but with the same English text (I think it's better than blue text), use [this page](https://dnauu-bmsotc.github.io/DD2-Hero-Mod-Metamorph/Source%20files/scripts/localization.html). Select the `iron_crown.pot` file, and it will generate and download an archive with placeholder files.
 
 ![Image: po generator](images/po_generator.png)\
 *Generating placeholders for other languages*
@@ -3479,6 +3482,37 @@ element_end
 
 Hero and item stats can be overridden in Kingdoms by redefining them in CSV files in the `exports/kingdom` folder. Or, they can be overridden in Expeditions in the `exports/expedition` folder.
 
+## Palettes
+
+I believe that right now (November 2026) there is a bug in the game that prevents palettes from being registered for modded heroes. While Weapon Kits and Skins are loaded and processed successfully, new palettes for modded heroes do not show up in the game.
+
+1. Use the Palette Creation Window, choose any hero, write the palette's ID.
+
+    ![Image: Palette Creation Window](images/palette2.png)\
+    *Palette Creation Window*
+
+2. It will create a new folder. In this folder find, rename and configure the `Resource Actor Palette` file.
+    - `Border Sprite Toggle Off`: select `btn_cosmetic_default_toggled_off`. A new field on the right will appear, select the available option.
+    - `Border Sprite Toggle On`: select `btn_cosmetic_default_toggled_on`. A new field on the right will appear, select the available option.
+    - `Show Color Background`: check it on.
+    - `Primary Color`: on the palette button, it is the color on the top left.
+    - `Secondary Color`: on the palette button, it is the color on the bottom right.
+    - `Material Property Settings`: Should point to the `Material Property Settings` file in the same folder.
+
+    ![Image: Resource Actor Palette Settings](images/palette3.png)\
+    *Resource Actor Palette Settings*
+
+3. For some reason these options are not fully saved before building the mod.
+4. Build the palette mod.
+5. Open the `Resource Actor Palette` file in a text editor, find there `m_ActorOverride` and replace its value with modded hero's ID, save the file.
+6. In the Inspector Actor Override ID will be displayed as `bounty_hunter`, but it should be fine as long as this file is not reconfigured. If its settings are changed, `m_ActorOverride`'s value might be needed to corrected again. 
+7. Build the palette mod.
+8. After enabling the mod, a new palette option will apear in the game.
+
+    ![Image: Palette for a modded hero](images/palette1.png)\
+    *New palette for a modded hero*
+
+
 ## Weapon Kits and Origin Skin
 
 Weapon Kits and Skins are very similar. At least in terms of their capabilities. Visually WKs only switch some models, but I believe when a WK is changed, the whole model is switched to another one.
@@ -3867,9 +3901,7 @@ effects,add_1_enrage_33pct_tribecaller,
 element_end
 ```
 
-When I was creating an extension for VS Code, I created a list of all elements, fields, and what values each field expects. It does not include everything that the game supports, only what is present in CSV files.
-
-This list is located on [this page](https://github.com/dnauu-bmsotc/VSC-DD2-CSV-MMD#csv-data-description).
+When I was creating an extension for VS Code, I wrote a [list](https://github.com/dnauu-bmsotc/VSC-DD2-CSV-MMD#csv-data-description) of all elements, fields, and what values each field expects. It does not include everything that the game supports, only what is present in CSV files.
 
 ![Image: csv description](images/csv_4.png)\
 *Desription of elements*

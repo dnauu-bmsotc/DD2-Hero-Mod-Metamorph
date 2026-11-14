@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Localization</title>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+	</head>
+	<body>
+
+		<label>iron_crown.pot file:</label>
+		<input type="file" id="potFile" accept=".pot">
+
+		<hr>
+
+		<label>Languages:</label>
+		<input id="langs" type="text" style="width:500px" value="cs,de_DE,es,es_LAT,fr,it,ja,ko,pl,pt_BR,ru,tw_CN,uk,zh_CN">
+		
+		<hr>
+
+		<label>Translated PO files:</label>
+		<input type="file" id="goodFiles" accept=".po" multiple>
+
+		<hr>
+
+		<button id="generate">Generate and download</button>
+		<p id="status"></p>
+
+<script>
+async function generate() {
+	const file = document.getElementById("potFile").files[0];
+	if (!file) {
+		return;
+	}
+	const langs = document.getElementById("langs").value.split(",");
+	const goodFiles = [...document.getElementById("goodFiles").files];
+	const zip = new JSZip();
+	const text = await file.text();
+
+	for (const lang of langs) {
+		let output = makePlaceholder(text, lang);
+		const goodFile = goodFiles.find(file => file.name === lang + ".po");
+		if (goodFile) {
+			output = applyPatch(output, await goodFile.text());
+		}
+		zip.file(lang + ".po", output);
+	}
+
+	const blob = await zip.generateAsync({ type: "blob" });
+	const a = document.createElement("a");
+	a.href = URL.createObjectURL(blob);
+	a.download = new Date().toISOString() + ".zip";
+	a.click();
+}
+
+
+function makePlaceholder(text, lang) {
+	const lines = text.split(/\r?\n/);
+	const output = [];
+	let currentMsgid = [];
+	let inMsgid = false;
+
+	for (let line of lines) {
+		if (line.includes('Language: \\n')) {
+			line = '"Language: ' + lang + '\\n"';
+		}
+		if (line.startsWith("msgid ")) {
+			currentMsgid = [line.replace("msgid ", "")];
+			output.push(line);
+			inMsgid = true;
+		}
+		else if (line.startsWith("msgstr ")) {
+			output.push("msgstr " + currentMsgid.join(""));
+			inMsgid = false;
+		}
+		else if (inMsgid && line.startsWith('"')) {
+			currentMsgid.push(line);
+			output.push(line);
+		}
+		else {
+			output.push(line);
+			inMsgid = false;
+		}
+	}
+	return output.join("\n");
+}
+
+function parsePO(content) {
+	const entries = [];
+	const blocks = content.split(/\r?\n\s*\r?\n/);
+
+	for (const block of blocks) {
+		const entry = {
+			context: "",
+			id: "",
+			pluralId: "",
+			translations: {},
+			lines: block.split(/\r?\n/)
+		};
+
+		let current = null;
+
+		for (const line of entry.lines) {
+			const regex = /^(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s+("(?:[^"\\]|\\.)*")/;
+			const match = line.match(regex);
+
+			if (match) {
+				current = match[1];
+				const value = JSON.parse(match[2]);
+
+				if (current === "msgctxt") {
+					entry.context = value;
+				} else if (current === "msgid") {
+					entry.id = value;
+				} else if (current === "msgid_plural") {
+					entry.pluralId = value;
+				} else {
+					entry.translations[current] = value;
+				}
+			}
+			else if (current && line.trim().startsWith('"')) {
+				const value = JSON.parse(line.trim());
+				if (current === "msgctxt") {
+					entry.context += value;
+				} else if (current === "msgid") {
+					entry.id += value;
+				} else if (current === "msgid_plural") {
+					entry.pluralId += value;
+				} else {
+					entry.translations[current] += value;
+				}
+			}
+		}
+
+		if (entry.id !== "") {
+			entries.push(entry);
+		}
+	}
+
+	return entries;
+}
+
+function makeKey(entry) {
+	return JSON.stringify([
+		entry.context,
+		entry.id,
+		entry.pluralId
+	]);
+}
+
+function applyPatch(badText, goodText) {
+	const badEntries = parsePO(badText);
+	const goodEntries = parsePO(goodText);
+
+	const goodMap = new Map(
+		goodEntries.map(entry => [makeKey(entry), entry])
+	);
+
+	const replacements = new Map();
+
+	for (const badEntry of badEntries) {
+		const goodEntry = goodMap.get(makeKey(badEntry));
+
+		if (!goodEntry) continue;
+
+		for (const [field, value] of
+			Object.entries(goodEntry.translations)) {
+
+			if (value.trim() !== "") {
+				replacements.set(makeKey(badEntry) + "|" + field, value);
+			}
+		}
+	}
+
+	let currentEntry = null;
+	let currentField = null;
+	let output = [];
+	let insideEntry = false;
+
+	const blocks = badText.split(/(\r?\n\s*\r?\n)/);
+
+	for (const block of blocks) {
+		if (/^\s*$/.test(block)) {
+			output.push(block);
+			currentEntry = null;
+			continue;
+		}
+
+		const entry = badEntries.find(e => e.lines.join("\n") === block);
+
+		if (entry) {
+			currentEntry = entry;
+		}
+
+		const key = currentEntry ? makeKey(currentEntry) : null;
+
+		const lines = block.split(/\r?\n/);
+		let field = null;
+		let result = [];
+
+		for (const line of lines) {
+			const match = line.match(/^(msgstr(?:\[\d+\])?)\s+/);
+
+			if (match) {
+				field = match[1];
+				const replacement = replacements.get(key + "|" + field);
+				if (replacement !== undefined) {
+					result.push(field + " " + JSON.stringify(replacement));
+					continue;
+				}
+			}
+			else if (field && line.trim().startsWith('"')) {
+				continue;
+			}
+			else {
+				field = null;
+			}
+
+			result.push(line);
+		}
+
+		output.push(result.join("\n"));
+	}
+	return output.join("");
+}
+
+
+document.getElementById("generate").onclick = generate;
+</script>
+
+	</body>
+</html>
