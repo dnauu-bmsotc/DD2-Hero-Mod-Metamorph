@@ -3138,29 +3138,47 @@ To add a new actor it is needed to:
 - Define *ActorDataClass* and *ActorDataSkill* elements.
 
 To add text to a prefab file, I:
-1. In the Hierarchy window: added text element by RMB, 3D Object, Text - TextMeshPro.
+1. In the Hierarchy window: added text element by RMB -> 3D Object -> Text - TextMeshPro.
 2. Positioned the new element in space.
 3. Downloaded a TFF file and added it to my mod folder.
-4. RMB on the font file in the Unity Explorer, Create, TextMeshPro, FontAsset, SDF.
+4. RMB on the font file in the Unity Explorer -> Create -> TextMeshPro -> FontAsset -> SDF.
 5. In the prefab file, changed the font by inspecting the text element.
 
-![Image: Setting a font](images/shrine_2.png)\
-*Setting a font*
+    ![Image: Setting a font](images/shrine_2.png)\
+    *Setting a font*
 
-The font I used didn't support all languages. And all unsupported symbols became squares. This can be fixed by adding another font that supports the needed language.
+5. Now in the game it looks like this.
 
-![Image: Setting a fallback font](images/shrine7.png)\
-*Setting a fallback font*
+    ![Image: First reflection](images/shrine_3.png)\
+    *Text block in the game*
 
-To make TextMeshPro elements available for translations, I added the Localize Text Bhv component on all of them. The `Loc Key` field is a localization key that can be chosen arbitrarily but it still should be unique. Then this key can be defined in the localization file, same as any other localization entry.
+6. The font I used didn't support all languages. And all unsupported symbols became squares. This can be fixed by adding another font that supports the needed language.
 
-![Image: custom localization key](images/shrine8.png)\
-*Adding a localization key for a TextMeshPro element*
+    ![Image: Setting a fallback font](images/shrine10.png)\
+    *Setting a fallback font*
 
-With this approach each text plate is a different actor, I don't know how to optimize it.
+7. To make TextMeshPro elements available for translations, I added the Localize Text Bhv component on all of them. The `Loc Key` field is a localization key that can be chosen arbitrarily but it still should be unique. Then this key can be defined in the localization file, same as any other localization entry.
 
-![Image: First reflection](images/shrine_3.png)\
-*Text block in the game*
+    ![Image: custom localization key](images/shrine8.png)\
+    *Adding a localization key for a TextMeshPro element*
+
+8. Some writing systems have large character sets, and after a certain amount of characters Unity might start to replace them with squares. This can be fixed by enabling the Multi-Atlas textures option.
+
+    ![Image: Some chinese characters are displayed as squares](images/shrine9.png)\
+    *Some chinese characters are displayed as squares*
+
+    ![Image: Chinese translation](images/shrine11.png)\
+    *Chinese translation*
+
+9. Unfortunately additional fonts might be heavy on disk space. So instead of adding font files, a mod can rely on system fonts. For example, some Simplified Chinese fonts are pre-installed on Windows (e.g. SimSun) and on macOS (e.g. Songti or PingFang). To use a system font:
+
+    1. Find a native OS font, add it into the project.
+    2. Right click on it -> Create -> TextMeshPro -> FontAsset -> SDF.
+    3. Inspect the created SDF file, switch `Atlas Population Mode` to `Dynamic OS`.
+    4. Check `Multi Atlas Textures` on.
+    5. Delete the font file.
+    6. Inspect the main SDF font file, add the created SDF in the `Fallback Font Assets` section.
+
 
 The second Story Choice configuration has a couple of differences. First, the *all_conditions* field needs additional condition that tells that the previous reflection should be completed.
 

@@ -104,7 +104,7 @@ function parsePO(content) {
 
 			if (match) {
 				current = match[1];
-				const value = JSON.parse(match[2]);
+				const value = parsePoString(line);
 
 				if (current === "msgctxt") {
 					entry.context = value;
@@ -136,6 +136,31 @@ function parsePO(content) {
 	}
 
 	return entries;
+}
+
+function parsePoString(line) {
+	const first = line.indexOf('"');
+	const last = line.lastIndexOf('"');
+	if (first < 0 || last <= first) return null;
+
+	const raw = line.slice(first + 1, last);
+
+	return raw.replace(/\\(["\\nrt])/g, (_, c) => ({
+		'"': '"',
+		'\\': '\\',
+		'n': '\n',
+		'r': '\r',
+		't': '\t'
+	}[c]));
+}
+
+function formatPoValue(value) {
+	return '"' + value
+		.replace(/\\/g, '\\\\')
+		.replace(/\n/g, '\\n')
+		.replace(/\r/g, '\\r')
+		.replace(/\t/g, '\\t')
+		+ '"';
 }
 
 function makeKey(entry) {
@@ -203,7 +228,7 @@ function applyPatch(badText, goodText) {
 				field = match[1];
 				const replacement = replacements.get(key + "|" + field);
 				if (replacement !== undefined) {
-					result.push(field + " " + JSON.stringify(replacement));
+					result.push(field + " " + formatPoValue(replacement));
 					continue;
 				}
 			}
