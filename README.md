@@ -14,6 +14,9 @@
     - [Adding effect anchors](#adding-effect-anchors)
     - [Fixing the inn light](#fixing-the-inn-light)
 - [Importing animations to Darkside](#importing-animations-to-darkside)
+    - [Adding FBX files](#adding-fbx-files)
+    - [Configuring the Animatior Controller](#configuring-the-animatior-controller)
+    - [Positioning actors in skill zoom-ins](#positioning-actors-in-skill-zoom-ins)
 - [Skill icons and portraits](#skill-icons-and-portraits)
 - [Adding VFX](#adding-vfx)
 - [Adding SFX](#adding-sfx)
@@ -439,6 +442,8 @@ I don't know how to fix this.
 
 ## Importing animations to Darkside
 
+### Adding FBX files
+
 `F/animations` folder stores animation files. File names in this folder do not have strict rules. One FBX file can store multiple animation clips.
 
 When Blender exports animations to an FBX file, each Action becomes an Animation Clip.
@@ -503,7 +508,9 @@ Loop Time option should be checked on for animations that need to be looped. If 
 ![Image: Animation looping](images/egg_31.png)\
 *Making animations looped*
 
-The Animation Controller file in the `F/animations` folder brings many (but not all) animations together. Double clicking on the Animation Controller file opens its graph. Each node has one animation clip assigned to it.
+### Configuring the Animatior Controller
+
+The Animator Controller file in the `F/animations` folder brings many (but not all) animations together. Double clicking on the Animator Controller file opens its graph. Each node has one animation clip assigned to it.
 
 ![Image: Animation Controller](images/egg_32.png)\
 *Animation Controller*
@@ -622,18 +629,6 @@ HWM and many other heroes don't have dodge recovery animation, and the default a
 2. then make transition from the new node to the orange Idle node, select StateMachine.
 3. then delete the transition from the dodge node to the orange Idle node.
 
-The position of the hero and the target during animation can be adjusted in the RZIS parameters. Decreasing X value for the Performer Team moves the hero to the left. Decreasing the X value for the Enemy Team moves the enemy to the right. Decreasing both parameters moves the hero and the target apart.
-
-![Image: Overly bright VFX](images/vfx_2.png)\
-*Ignore VFX*
-
-For friendly skills, position of the hero relative to the target usually matches their ranks. If the fourth-rank hero buffs the first-rank hero, on the zoom screen the fourth-rank hero will be on the left side. This behavior can be overridden by changing the `Zoom in Position Override` option in the RZIS file.
-
-Also, for friendly skills, distance between heroes can be adjusted by changing the `Performer Center Offset` value.
-
-![Image: Changing distance between heroes](images/vfxperformerteamoffset.jpg)\
-*Changing distance between heroes in friendly skills*
-
 When I was trying to test animations with bone constraints, transition from skill recovery animation to idle battle animation caused a glitch. Maybe it was because my animation was too simple. Setting the Simplify to zero in the Blender's export settings and disabling the Animation Compression option in Unity seemed to fix it.
 
 ![Image: Glitched animation](images/egg_38.png)\
@@ -656,7 +651,19 @@ There was one issue. If the mod is enabled, any character who passes a turn gets
 
 To fix this, go to the `F/shared/Data` folder, click on the `pass_heal` file and disable the Zoom In option in the Inspector window. Do the same for the `pass_stress` file.
 
-Maybe these files should ideally be deleted because they override existing game data, but I'm not familiar with overrides.
+### Positioning actors in skill zoom-ins
+
+The position of the hero and the target during animation can be adjusted in the RZIS parameters. Decreasing X value for the Performer Team moves the hero to the left. Decreasing the X value for the Enemy Team moves the enemy to the right. Decreasing both parameters moves the hero and the target apart.
+
+![Image: Overly bright VFX](images/vfx_2.png)\
+*Ignore VFX*
+
+For friendly skills, position of the hero relative to the target usually matches their ranks. If the fourth-rank hero buffs the first-rank hero, on the zoom screen the fourth-rank hero will be on the left side. This behavior can be overridden by changing the `Zoom in Position Override` option in the RZIS file.
+
+Also, for friendly skills, distance between heroes can be adjusted by changing the `Performer Center Offset` value.
+
+![Image: Changing distance between heroes](images/vfxperformerteamoffset.jpg)\
+*Changing distance between heroes in friendly skills*
 
 ## Skill icons and portraits
 Skill icons are 450×450 pxl PNG images. The game adds borders automatically. Borders are pushed a bit inward (about 35 pxl margin) from icon's edges.
@@ -763,6 +770,19 @@ When hero's attack is supplemented by a friendly Act Out from another hero, the 
 *Elements in front of Act Out background*
 
 Will the elements be rendered in front or behind the Act Out background depends on their material. I don't know how it works, but I found that using the `Red Hook/Unlit/DDVFX` shader allows to make objects disappear as soon as the Act Out background appears.
+
+<!-- particle system vs playables for antics
+1. gather them into a group
+2. size this group down to 0
+3. drag this group into the timeline window.
+4. record an animation of sizing it up to 1.
+4. convert this track into a clip
+5. rename this clip
+6. mute this animation track.
+7. create an animator controller file.
+8. attach the controller to the group element.
+9. open the controller, drag the clip.
+10. inspect the group file, turn on debug mode, check Write Default Values On Disable. -->
 
 ## Adding SFX
 
@@ -3600,7 +3620,7 @@ Each kit/skin requires a separate art_prefab file. To create a new art_prefab fi
 3. Drag the new mdl file to the prefab field in the Inspector. This mdl file should have the same import settings as the main mdl file.
 4. Select "Replace and Keep Overrides" in the opened context window.
 5. Reattach the Animator component and set the Controller.
-6. Outline, and Material Property Bhv component might be reset so they need to be checked.
+6. Outline, and Material Property Bhv component might be reset so they need to be checked. It depends if new the meshes have the same name.
 
 ![Image: replacing meshes in prefab files](images/kit1.png)\
 *Redirecting the link to a different FBX file. Filenames of art_prefab or FBX files are arbitrary*
