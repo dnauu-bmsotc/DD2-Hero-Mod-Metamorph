@@ -350,6 +350,11 @@ green715 adds:
 >
 > Presumably there would be a way to do the opposite, painting a Vertex Group in Blender and converting to an attribute to use in Unity, but I'm not familiar with using Unity.
 
+Outline width can be controlled by vertex colors data. Outline width is multiplied by the value of the red vertex color channel.
+
+![Image: HWM's vertex colors](images/hwmvertexcolor.jpg)\
+*HWM's vertex colors in Blender*
+
 ### Fixing the outline
 
 If the outline works correctly, this fix is not needed.
@@ -601,7 +606,7 @@ Adding skill animations requires some more steps.
 
 If a skill uses the same antic and idle animations as another skill, then "Select Skill Id Override" field in RZIS file can be set to the ID of the referenced skill. Probably. I didn't test it.
 
-The `F/playables` folder also has Playable files for riposte and aggressive act out (backstabbing or making a follow-up attack). It is better to modify the existing riposte file and not replacing it with another skill because it has some specific data. Both of these files are attachable to the hero's Resource file same as skill Playables, just in a different section.
+The `F/playables` and `F/data` folders also have files for riposte and aggressive act out (backstabbing or doing a follow-up attack). It is better to modify the existing riposte file and not replacing it with another skill because it has some specific data. These files are attachable to the hero's Resource file, same as skill Playables, just in a different section.
 
 To add more skill nodes to the animation controller:
 1. press RMB and create an empty state for an antic animation. Then click RMB on the Any State node, make transition to the new node.
