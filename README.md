@@ -757,6 +757,13 @@ The game allows to use custom HLSL/Shader Graph shaders.
 ![Image: Custom shader](images/customshaders.jpg)\
 *Shader by [TheMirzaBeig](https://www.reddit.com/r/Unity3D/comments/12fkdrt/procedural_animatedorganic_material_100_shader/) in the game*
 
+When hero's attack is supplemented by a friendly Act Out from another hero, the background changes depending on the relationship. If the skill uses extensive VFX, the transition might become weird, because Act Out background shows up before the skill is finished, so skill VFX ends in the middle of the Act Out sequence.
+
+![Image: VFX in front of Act Out background](images/vfxActOutOpaque.jpg)\
+*Elements in front of Act Out background*
+
+Will the elements be rendered in front or behind the Act Out background depends on their material. I don't know how it works, but I found that using the `Red Hook/Unlit/DDVFX` shader allows to make objects disappear as soon as the Act Out background appears.
+
 ## Adding SFX
 
 There is a guide that covers SFX in mods (even custom sounds):
