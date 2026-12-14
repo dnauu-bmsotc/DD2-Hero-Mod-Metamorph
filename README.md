@@ -680,6 +680,8 @@ There are also Sprite Atlases but I don't know how they work.
 
 ## Adding VFX
 
+VFX for all heores are created with Unity Particle System. But the game also allows to use VFX Graph.
+
 VFX stuff is stored in various folders (`F/vfx`, `Assets/DataShared/vfx`, `F/lighting`). Unfortunately VFX creation was too much for me, so I copied existing VFX and adjusted their position and colors instead.
 
 First I found a fitting VFX (VFX from any hero will work), then copied its prefab file into my `F/vfx/prefabs` folder and renamed it.
@@ -736,7 +738,9 @@ To add a VFX to an antic skill animation:
 ![Image: Antic VFX](images/vfx_antic.png)\
 *Assigning a VFX to an antic animation*
 
-One time I renamed my VFX files and they suddenly disappeared from the game. Reattaching VFX to Playables fixed it.
+Particle system elements for antic VFX should have `Play On Awake` option checked on. 
+
+One time I renamed my VFX files in hero's prefab file and they disappeared from the game. Reattaching VFX elements to Playables fixed it.
 
 ## Adding SFX
 
