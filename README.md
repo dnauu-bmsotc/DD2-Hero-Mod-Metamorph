@@ -627,6 +627,13 @@ The position of the hero and the target during animation can be adjusted in the 
 ![Image: Overly bright VFX](images/vfx_2.png)\
 *Ignore VFX*
 
+For friendly skills, position of the hero relative to the target usually matches their ranks. If the fourth-rank hero buffs the first-rank hero, on the zoom screen the fourth-rank hero will be on the left side. This behavior can be overridden by changing the `Zoom in Position Override` option in the RZIS file.
+
+Also, for friendly skills, distance between heroes can be adjusted by changing the `Performer Center Offset` value.
+
+![Image: Changing distance between heroes](images/vfxperformerteamoffset.jpg)\
+*Changing distance between heroes in friendly skills*
+
 When I was trying to test animations with bone constraints, transition from skill recovery animation to idle battle animation caused a glitch. Maybe it was because my animation was too simple. Setting the Simplify to zero in the Blender's export settings and disabling the Animation Compression option in Unity seemed to fix it.
 
 ![Image: Glitched animation](images/egg_38.png)\
