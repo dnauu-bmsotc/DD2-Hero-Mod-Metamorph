@@ -552,7 +552,7 @@ The Idle node is expandable and reveals some more nodes:
 - deaths_door_antic is an animation when a hero enters Death's Door state
 - deaths_door_idle is an idle Death's Door animation
 
-Node names can be changed, but I think it's better not to rename nodes that aren't connected to other nodes. Nodes like embark, victory, and hero aren't connected to anything else, and I guess the game uses their names to identify them.
+Node names can be changed, but I think it's better not to rename nodes that aren't connected to other nodes. Nodes like embark, victory, and hero aren't connected to anything else, and the game uses their names to identify them.
 
 After assigning animation clips to nodes, rebuilding the mod with Steamworks tool, and copying the `exports` folder, the game will show animations.
 
@@ -628,6 +628,17 @@ HWM and many other heroes don't have dodge recovery animation, and the default a
 1. create a new node, make transition from the existing dodge node to the new node. Select this transition and set condition to hit_recovery.
 2. then make transition from the new node to the orange Idle node, select StateMachine.
 3. then delete the transition from the dodge node to the orange Idle node.
+
+To add an animation that only plays once when the battle starts:
+1. In the Animator Controller, open the Parameters tab.
+2. Add a Bool parameter, rename it. It should be unchecked.
+3. Enter the Idle layer, create a new node next to the `idle_neutral` node.
+4. In this node:
+    1. Assign the animation in the `Motion` field.
+    2. Click `Add Behaviour`, add the `Set Boolean On State` component.
+    3. In the `Parameter Name` write the name of the Bool parameter, check the `Value` field on.
+5. Create a transition from `idle_neutral` to the new node.
+6. Click on this transition, add a condition that checks if the Bool parameter is false.
 
 When I was trying to test animations with bone constraints, transition from skill recovery animation to idle battle animation caused a glitch. Maybe it was because my animation was too simple. Setting the Simplify to zero in the Blender's export settings and disabling the Animation Compression option in Unity seemed to fix it.
 
