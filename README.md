@@ -355,6 +355,9 @@ Outline width can be controlled by vertex colors data. Outline width is multipli
 ![Image: HWM's vertex colors](images/hwmvertexcolor.jpg)\
 *HWM's vertex colors in Blender*
 
+![Image: Custom Vertex Color Example](images/outlinewidthvertexcolor.jpg)\
+*Setting vertex color to black removes the outline*
+
 ### Fixing the outline
 
 If the outline works correctly, this fix is not needed.
