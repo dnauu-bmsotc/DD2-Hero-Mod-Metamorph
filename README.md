@@ -752,6 +752,11 @@ Particle system elements for antic VFX should have `Play On Awake` option checke
 
 One time I renamed my VFX files in hero's prefab file and they disappeared from the game. Reattaching VFX elements to Playables fixed it.
 
+The game allows to use custom HLSL/Shader Graph shaders.
+
+![Image: Custom shader](images/customshaders.jpg)\
+*Shader by [TheMirzaBeig](https://www.reddit.com/r/Unity3D/comments/12fkdrt/procedural_animatedorganic_material_100_shader/) in the game*
+
 ## Adding SFX
 
 There is a guide that covers SFX in mods (even custom sounds):
