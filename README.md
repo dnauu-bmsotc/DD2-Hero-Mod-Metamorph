@@ -148,10 +148,12 @@ List of poses:
 - Being hit pose.
 - Being backstabbed pose.
 - Dodge pose.
-- Act out pose (positive and negative).
+- Buffer Act Out pose.
+- Aggressive Act Out pose (for retalliation, backstab, and extra attack).
+- Act out poses (as a caster and as an).
 - Being buffed pose, being guarded pose, guarding pose. The guarding pose can be the same as the being hit pose.
 
-Animation files that the game uses store frames at the rate of 30 FPS. Poses need to have some duration. Skill poses hold for 60 frames, meltdown/resolute poses are longer.
+Poses need to have some duration. Skill poses hold for 1 second (60 frames), meltdown/resolute poses hold for 2 seconds (120 frames). Aggressive Act Out pose holds for 2 seconds (120 frames).
 
 Relationship poses should be offset to the left a bit.
 
@@ -248,7 +250,7 @@ The `F` folder has a bunch of other folders:
 - The `animation` folder contains animation files and an Animation Controller.
 - The `boss_body_spectre` folder is designated for Act 5 boss-related data. When the boss summons a ghost from the past it uses data from this folder.
 - The `materials` folder stores textures and materails for models.
-- Not all animations are controlled via an Animation Controller. Skill animations consist of four parts: antic animation (played when a skill is selected), idle animation (played when a skill is selected but not executed), skill execution pose, and recovery animation. The first two parts are controlled via Animation Controller. The last two parts should be made into a Playable file in the `playables` folder. This folder also contains files for Act Out, Riposte, and Exultation (Act 5) skills.
+- Not all animations are controlled via an Animation Controller. Skill animations consist of four parts: antic animation (played when a skill is selected), idle animation (played when a skill is selected but not executed), skill execution pose, and recovery animation. The first two parts are controlled via Animation Controller. The last two parts should be made into a Playable file in the `playables` folder. This folder also contains files for aggressive Act Out, Riposte, and Exultation (Act 5).
 - The `icons` folder stores skill icons. It also has a Sprite Atlas but I don’t know how to use it. The same is for the `portraits` folder which stores different portraits that are used in UI.
 - The `data` folder stores objects that serve as connectors between different objects. "Resource Zoom In Skill" files connect skill icons, SFX, and playables together under one name. The file that has mod's ID as its name connects the hero's model, skill files, and portraits together.
 - `hero_paths` has images of path seals.
