@@ -128,15 +128,14 @@ In battles hero's model can appear a bit distorted if they are on the fourth ran
 List of animations:
 - Up to 11 skill start animations (antic, anticipation), 2-3 seconds long.
 - Looped idle skill animations (1-2s).
-- Recovery after skill.
+- Recovery animations after skills.
 - Crossroads animation.
 - Character sheet animation.
 - Embark animation (after leaving an inn).
 - Idle battle animation (can be more than 10s).
-- Entering Death’s Door animation.
-- Idle Death’s Door animation.
-- Inn item focus animation (about 1s).
-- Move rank animation and recover animation (both less than 1s). Move forward and move backward can share the same animations (HWM uses the same animations for moving back or forth).
+- Entering Death’s Door state, idle Death’s Door animation.
+- Inn item focus/unfocus animations.
+- Move rank animations (almost static) and recover animations. Move forward and move backward can share the same animations (HWM uses the same animations for moving back or forth).
 - Bark animations: bark negative, bark non-negative, listening to barks. I don’t remember them in the game. Maybe I just didn’t pay enough attention.
 - Recovering from being hit.
 - Recovering from dodge (a few heroes have this animation).
