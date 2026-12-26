@@ -38,7 +38,6 @@
 - [Shrine of Reflection](#shrine-of-reflection)
 - [Run goals](#run-goals)
 - [Kingdoms](#kingdoms)
-- [Palettes](#palettes)
 - [Weapon Kits and Origin Skin](#weapon-kits-and-origin-skin)
 - [A summoning skill](#a-summoning-skill)
 - [CSV data III](#csv-data-iii)
@@ -628,7 +627,7 @@ HWM and many other heroes don't have dodge recovery animation, and the default a
 2. then make transition from the new node to the orange Idle node, select StateMachine.
 3. then delete the transition from the dodge node to the orange Idle node.
 
-To add an animation that only plays once when the battle starts:
+<!-- To add an animation that only plays once when the battle starts:
 1. In the Animator Controller, open the Parameters tab.
 2. Add a Bool parameter, rename it. It should be unchecked.
 3. Enter the Idle layer, create a new node next to the `idle_neutral` node.
@@ -637,7 +636,7 @@ To add an animation that only plays once when the battle starts:
     2. Click `Add Behaviour`, add the `Set Boolean On State` component.
     3. In the `Parameter Name` write the name of the Bool parameter, check the `Value` field on.
 5. Create a transition from `idle_neutral` to the new node.
-6. Click on this transition, add a condition that checks if the Bool parameter is false.
+6. Click on this transition, add a condition that checks if the Bool parameter is false. -->
 
 When I was trying to test animations with bone constraints, transition from skill recovery animation to idle battle animation caused a glitch. Maybe it was because my animation was too simple. Setting the Simplify to zero in the Blender's export settings and disabling the Animation Compression option in Unity seemed to fix it.
 
@@ -3563,7 +3562,7 @@ element_end
 
 Hero and item stats can be overridden in Kingdoms by redefining them in CSV files in the `exports/kingdom` folder. Or, they can be overridden in Expeditions in the `exports/expedition` folder.
 
-## Palettes
+<!-- Palettes
 
 I believe that right now (November 2026) there is a bug in the game that prevents palettes from being registered for modded heroes. While Weapon Kits and Skins are loaded and processed successfully, new palettes for modded heroes do not show up in the game.
 
@@ -3591,7 +3590,7 @@ I believe that right now (November 2026) there is a bug in the game that prevent
 8. After enabling the mod, a new palette option will apear in the game.
 
     ![Image: Palette for a modded hero](images/palette1.png)\
-    *New palette for a modded hero*
+    *New palette for a modded hero* -->
 
 
 ## Weapon Kits and Origin Skin
